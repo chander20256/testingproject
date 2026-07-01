@@ -29,7 +29,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-2 bg-black/20 p-1.5 rounded-xl border border-white/5">
+        <nav className="hidden md:flex items-center gap-2 bg-black/20 p-1.5 rounded-xl border border-white/5">
           <Link 
             href="/" 
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
@@ -62,6 +62,32 @@ export function Header() {
           }}
         />
       </div>
+
+      {/* Floating Bottom Navigation for Mobile Devices */}
+      <nav className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 bg-black/60 backdrop-blur-xl p-1.5 rounded-2xl border border-white/10 shadow-2xl">
+        <Link 
+          href="/" 
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
+            isActive('/') 
+              ? 'bg-[var(--color-primary)] text-white shadow-lg shadow-blue-500/20' 
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] hover:bg-white/5'
+          }`}
+        >
+          <LayoutDashboard className="h-4 w-4" />
+          Stake
+        </Link>
+        <Link 
+          href="/positions" 
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
+            isActive('/positions') 
+              ? 'bg-[var(--color-primary)] text-white shadow-lg shadow-blue-500/20' 
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] hover:bg-white/5'
+          }`}
+        >
+          <Wallet className="h-4 w-4" />
+          Positions
+        </Link>
+      </nav>
     </header>
   );
 }
