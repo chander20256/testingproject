@@ -1,3 +1,4 @@
+/// <reference path="../types/viem.d.ts" />
 import { createPublicClient, http, parseAbiItem, formatUnits } from 'viem';
 import { sepolia } from 'viem/chains';
 import { getTransactionQueue } from '../queues/transactionQueue';
@@ -28,7 +29,7 @@ function watchEventWithRetry(eventName: string, eventAbi: any, handler: (logs: a
         address: STAKING_ROUTER_ADDRESS,
         event: eventAbi,
         onLogs: handler,
-        onError: error => {
+        onError: (error: any) => {
           logger.error(`${eventName} listener error: ${error.message}`, { service: 'ContractListener' });
           // Retry after 5 seconds
           setTimeout(() => {

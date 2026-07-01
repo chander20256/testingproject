@@ -17,7 +17,7 @@ import { useUnstake } from '@/hooks/useUnstake';
 import { usePrices } from '@/hooks/usePrices';
 import CountUp from 'react-countup';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4001';
 
 interface Transaction {
   _id: string;
@@ -202,7 +202,7 @@ export default function PositionsPage() {
           
           {/* Sorting Controls */}
           {transactions && transactions.length > 0 && (
-            <div className="flex items-center gap-2 bg-white/5 p-1 rounded-lg border border-white/10">
+            <div className="flex items-center gap-2 bg-white/5 p-1 rounded-lg border border-white/10 self-start sm:self-auto">
               <button
                 onClick={() => toggleSort('date')}
                 className={`p-2 rounded-md transition-colors ${sortBy === 'date' ? 'bg-white/10 text-[var(--color-primary)]' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-main)]'}`}
@@ -317,7 +317,7 @@ export default function PositionsPage() {
               
               return (
                 <Card key={tx._id} hoverEffect className="group relative overflow-hidden transition-all duration-300">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     
                     {/* Left: Icon & Main Info */}
                     <div className="flex items-center gap-4">
@@ -361,8 +361,8 @@ export default function PositionsPage() {
                       </div>
                     </div>
 
-                    {/* Middle: Stats */}
-                    <div className="flex items-center gap-8 border-t border-white/5 pt-4 sm:border-0 sm:pt-0">
+                    {/* Middle: Stats & Value grid */}
+                    <div className="grid grid-cols-2 gap-4 border-y border-white/5 py-4 lg:border-y-0 lg:py-0 sm:grid-cols-3 lg:gap-8 lg:flex-grow lg:flex lg:items-center lg:justify-around">
                       <div className="flex flex-col">
                         <span className="text-xs text-[var(--color-text-muted)]">Current APY</span>
                         <span className="font-mono text-lg font-bold text-emerald-400">
@@ -378,18 +378,14 @@ export default function PositionsPage() {
                         </span>
                       </div>
                       
-                      <div className="flex flex-col">
-                        {/* Label removed as requested */}
+                      <div className="flex flex-col justify-center">
                         <div className="flex items-center gap-1.5 text-sm text-[var(--color-text-muted)]">
                           <Clock className="h-3.5 w-3.5 text-[var(--color-text-dim)]" />
                           {tx.timestamp ? formatDate(tx.timestamp) : 'Just now'}
                         </div>
                       </div>
-                    </div>
 
-                    {/* Middle: Value in USD/Token */}
-                    <div className="flex flex-col items-end gap-1 border-t border-white/5 pt-4 sm:border-0 sm:pt-0">
-                      <div className="text-right">
+                      <div className="flex flex-col justify-center col-span-2 sm:col-span-1 text-left sm:text-right lg:text-left">
                         <div className="text-lg font-bold text-[var(--color-text-main)]">
                           {prices[tx.token] ? (
                             <>
@@ -404,14 +400,14 @@ export default function PositionsPage() {
                             <span className="text-[var(--color-text-muted)]">-</span>
                           )}
                         </div>
-                        <div className="text-xs text-[var(--color-text-dim)]">
+                        <div className="text-xs text-[var(--color-text-dim)] font-mono">
                           {tx.amount} {tx.token}
                         </div>
                       </div>
                     </div>
 
                     {/* Right: Icon Actions */}
-                    <div className="flex items-center justify-end gap-2">
+                    <div className="flex items-center justify-end gap-2 pt-2 lg:pt-0">
                       <button
                         onClick={() => {
                           setSelectedPosition({ ...tx, apy: currentApy });

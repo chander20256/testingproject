@@ -1,3 +1,4 @@
+/// <reference path="./types/viem.d.ts" />
 import './config/env';
 
 import path from 'node:path';

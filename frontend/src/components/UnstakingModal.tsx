@@ -247,7 +247,7 @@ export function UnstakingModal({ position, isOpen, onClose, onConfirm, isLoading
                 </div>
 
                 {/* Performance Metrics */}
-                <div className="mb-6 grid grid-cols-3 gap-3">
+                <div className="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="rounded-lg bg-white/5 p-3 border border-white/5">
                     <div className="flex items-center gap-1.5 mb-1">
                       <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
@@ -455,7 +455,7 @@ export function UnstakingModal({ position, isOpen, onClose, onConfirm, isLoading
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-3 pt-2">
+                  <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2">
                     <Button
                       type="button"
                       variant="outline"

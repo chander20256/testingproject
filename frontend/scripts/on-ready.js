@@ -1,6 +1,6 @@
 const logger = require('../src/utils/config-logger.js');
 
-const url = 'http://localhost:3000';
+const url = 'http://127.0.0.1:3000';
 
 logger.info(`Dev server is ready at ${url}`);
 

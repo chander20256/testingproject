@@ -143,7 +143,7 @@ export function useUnstake() {
 
 // Helper to update backend
 async function updateUnstakeStatus(data: any) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4001';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4001';
   
   logger.info('Updating unstake status in backend...', { component: 'updateUnstakeStatus', data });
   

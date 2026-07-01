@@ -279,7 +279,7 @@ export function StakingModal({ option, isOpen, onClose, onConfirm, isLoading, cu
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-3 pt-2">
+                  <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2">
                     <Button
                       type="button"
                       variant="outline"
