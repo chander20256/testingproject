@@ -24,7 +24,7 @@ export function Header() {
               className="object-contain"
             />
           </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+          <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
             DedlyFi
           </span>
         </Link>
@@ -54,13 +54,91 @@ export function Header() {
           </Link>
         </nav>
 
-        <ConnectButton 
-          showBalance={false}
-          accountStatus={{
-            smallScreen: 'avatar',
-            largeScreen: 'full',
+        <ConnectButton.Custom>
+          {({
+            account,
+            chain,
+            openAccountModal,
+            openChainModal,
+            openConnectModal,
+            authenticationStatus,
+            mounted,
+          }) => {
+            const ready = mounted && authenticationStatus !== 'loading';
+            const connected =
+              ready &&
+              account &&
+              chain &&
+              (!authenticationStatus ||
+                authenticationStatus === 'authenticated');
+
+            return (
+              <div
+                {...(!ready && {
+                  'aria-hidden': true,
+                  'style': {
+                    opacity: 0,
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                  },
+                })}
+              >
+                {(() => {
+                  if (!connected) {
+                    return (
+                      <button 
+                        onClick={openConnectModal} 
+                        type="button" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-all shadow-md shadow-blue-500/10 active:scale-95"
+                      >
+                        Connect Wallet
+                      </button>
+                    );
+                  }
+
+                  if (chain.unsupported) {
+                    return (
+                      <button 
+                        onClick={openChainModal} 
+                        type="button" 
+                        className="bg-red-500 hover:bg-red-600 text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-all shadow-md shadow-red-500/10 active:scale-95"
+                      >
+                        Wrong Network
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={openChainModal}
+                        type="button"
+                        className="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 text-white text-sm font-medium px-3.5 py-2.5 rounded-xl transition-all"
+                      >
+                        {chain.hasIcon && chain.iconUrl && (
+                          <img
+                            alt={chain.name ?? 'Chain icon'}
+                            src={chain.iconUrl}
+                            className="w-4 h-4 object-contain"
+                          />
+                        )}
+                        {chain.name}
+                      </button>
+
+                      <button 
+                        onClick={openAccountModal} 
+                        type="button" 
+                        className="bg-white/5 border border-white/10 hover:bg-white/10 text-white text-sm font-medium px-3.5 py-2.5 rounded-xl transition-all active:scale-95"
+                      >
+                        {account.displayName}
+                      </button>
+                    </div>
+                  );
+                })()}
+              </div>
+            );
           }}
-        />
+        </ConnectButton.Custom>
       </div>
 
       {/* Floating Bottom Navigation for Mobile Devices */}
