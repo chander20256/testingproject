@@ -6,7 +6,7 @@
   "scripts": {
     "start": "concurrently -n backend,frontend -c blue,magenta \"npm run start:backend\" \"npm run start:frontend\"",
     "start:backend": "cd backend && nodemon src/index.ts",
-    "start:frontend": "concurrently -n next,ready -c magenta,gray \"cd frontend && next dev -H 127.0.0.1\" \"wait-on http://127.0.0.1:3000 && node frontend/scripts/on-ready.js\"",
+    "start:frontend": "concurrently -n next,ready -c magenta,gray \"node frontend/scripts/dev.js\" \"wait-on -d 3000 -i 2000 http://127.0.0.1:3000 && node frontend/scripts/on-ready.js\"",
     "build": "npm run build:backend && npm run build:frontend",
     "build:backend": "cd backend && tsc",
     "build:frontend": "cd frontend && next build",
